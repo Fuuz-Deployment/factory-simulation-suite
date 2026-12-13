@@ -3,7 +3,7 @@
   "id": "factory-simulation-suite",
   "name": "Factory Simulation Suite",
   "type": "tool",
-  "tagline": "25 realistic plant machines and business systems (OPC UA, EtherNet/IP, Modbus, S7, MQTT, MTConnect, SAP) in Docker on your computer, on one Fuuz gateway.",
+  "tagline": "The installer, launch panel and shared Fuuz gateway for the Factory Sim simulators: realistic plant machines and business systems in Docker on your computer.",
   "categories": [
     "Manufacturing",
     "Developer tools"
