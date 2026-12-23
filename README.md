@@ -40,17 +40,17 @@ This is the suite's one Fuuz Marketplace listing. Everything comes with it:
 
 ## Install
 
-> **Fuuz Kōjō is in pre-release until 1.0.0.** Get it from [v1.0.0-rc.3](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/tag/v1.0.0-rc.3): the release GitHub marks "Latest" (v0.3.16) is
+> **Fuuz Kōjō is in pre-release until 1.0.0.** Get it from [v1.0.0-rc.4](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/tag/v1.0.0-rc.4): the release GitHub marks "Latest" (v0.3.16) is
 > the previous, Docker-based version, which these steps do not describe.
 
 **The simulators:** the fuuz-sim app (Fuuz Kōjō) for Windows, macOS and Linux, `fuuz-sim-<os>-<arch>` in
-[v1.0.0-rc.3](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/tag/v1.0.0-rc.3), installs and runs them: pick the simulators (or a bundle) in its dashboard and turn them on. Each simulator
+[v1.0.0-rc.4](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/tag/v1.0.0-rc.4), installs and runs them: pick the simulators (or a bundle) in its dashboard and turn them on. Each simulator
 is `sim-<id>-<version>.tar.gz` in the same release, listed in `sims.json`.
 
 **The gateway and the broker** run in Docker (Docker Desktop on Windows and macOS, Docker Engine or Docker Desktop on
 Linux; OrbStack, Colima and Rancher Desktop work too). Each is one compose file in the suite's release:
-[gateway.compose.yml](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.3/gateway.compose.yml)
-and [broker.compose.yml](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.3/broker.compose.yml).
+[gateway.compose.yml](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/gateway.compose.yml)
+and [broker.compose.yml](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/broker.compose.yml).
 With both files in one folder:
 
 ```

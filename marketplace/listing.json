@@ -15,7 +15,7 @@
       "The Factory Simulation Suite puts realistic plant equipment and business systems on your own computer, so you can build, test, demo and teach Fuuz integrations without a real plant. The simulators run in the fuuz-sim app, Fuuz Kōjō (Windows, macOS, Linux), with a setup wizard and a dashboard.",
       "Each simulator is one machine or system on its native protocol (OPC UA, EtherNet/IP, Modbus TCP, S7, MQTT and Sparkplug B, MTConnect, Open Protocol, CESMII i3X, SAP, ZPL), with a web page to watch it and inject faults. Its Fuuz package adds devices, flows and, for most, a live dashboard to your tenant. The app shows each package's install URL.",
       "The shared Fuuz device gateway (sims-gateway) and the plant-floor MQTT broker run in Docker next to the app; you set them up once. The gateway reaches each simulator on your computer's own ports (host.docker.internal), and the MQTT simulators publish to the broker at localhost:1883.",
-      "Everything comes with this one listing. The app is in pre-release until 1.0.0: get v1.0.0-rc.3 from the suite's GitHub releases. The Documentation tab lists every simulator, what it is for and its Fuuz package."
+      "Everything comes with this one listing. The app is in pre-release until 1.0.0: get v1.0.0-rc.4 from the suite's GitHub releases. The Documentation tab lists every simulator, what it is for and its Fuuz package."
     ],
     "highlights": [
       {
@@ -70,13 +70,13 @@
   "install": {
     "prerequisites": [
       "A 64-bit Windows 10 or 11, macOS or Linux computer with 8 GB of memory (16 GB to run many simulators at once) and 10 GB of free disk",
-      "The fuuz-sim app for your computer, from the suite's v1.0.0-rc.3 release on GitHub (a pre-release until 1.0.0)",
+      "The fuuz-sim app for your computer, from the suite's v1.0.0-rc.4 release on GitHub (a pre-release until 1.0.0)",
       "Docker for the gateway and broker: Docker Desktop (Windows, macOS) or Docker Engine (Linux)",
       "A Fuuz tenant you can sign in to, with a role that allows Gateway Access and installing packages"
     ],
     "steps": [
       {
-        "text": "Download gateway.compose.yml and broker.compose.yml from release v1.0.0-rc.3 and start them: docker network create --subnet 172.30.0.0/24 plant-floor, then docker compose -p fuuz-sims-gateway -f gateway.compose.yml up -d and docker compose -p fuuz-sims-broker -f broker.compose.yml up -d.",
+        "text": "Download gateway.compose.yml and broker.compose.yml from release v1.0.0-rc.4 and start them: docker network create --subnet 172.30.0.0/24 plant-floor, then docker compose -p fuuz-sims-gateway -f gateway.compose.yml up -d and docker compose -p fuuz-sims-broker -f broker.compose.yml up -d.",
         "image": ""
       },
       {
