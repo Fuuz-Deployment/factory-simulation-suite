@@ -40,16 +40,24 @@ This is the suite's one Fuuz Marketplace listing. Everything comes with it:
 
 ## Install
 
-Download Fuuz Kōjō for your computer and open it. Its dashboard is http://localhost:4880. This is
-[v1.0.0-rc.4](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/tag/v1.0.0-rc.4), a pre-release of 1.0.0.
+Pick one of two ways. Both run the same simulators and use the same Fuuz packages.
+
+| | Fuuz Kōjō on your computer | Everything in Docker |
+|---|---|---|
+| For | most people: a desktop app | servers, and teams that already use Docker |
+| You download | the app, plus the gateway and broker compose files | one file, `kojo.compose.yml` |
+
+### The app
+
+Download Fuuz Kōjō for your computer and open it. Its dashboard is http://localhost:4880.
 
 | Computer | Download |
 |---|---|
-| Windows 10 / 11 | [fuuz-sim-win-x64.exe](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/fuuz-sim-win-x64.exe) |
-| Mac, Apple silicon | [fuuz-sim-darwin-arm64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/fuuz-sim-darwin-arm64) |
-| Mac, Intel | [fuuz-sim-darwin-x64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/fuuz-sim-darwin-x64) |
-| Linux, Intel / AMD | [fuuz-sim-linux-x64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/fuuz-sim-linux-x64) |
-| Linux, ARM | [fuuz-sim-linux-arm64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/fuuz-sim-linux-arm64) |
+| Windows 10 / 11 | [fuuz-sim-win-x64.exe](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/fuuz-sim-win-x64.exe) |
+| Mac, Apple silicon | [fuuz-sim-darwin-arm64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/fuuz-sim-darwin-arm64) |
+| Mac, Intel | [fuuz-sim-darwin-x64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/fuuz-sim-darwin-x64) |
+| Linux, Intel / AMD | [fuuz-sim-linux-x64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/fuuz-sim-linux-x64) |
+| Linux, ARM | [fuuz-sim-linux-arm64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/fuuz-sim-linux-arm64) |
 
 The app is not signed with a Microsoft or Apple certificate, so the first start asks you to confirm:
 
@@ -59,10 +67,10 @@ The app is not signed with a Microsoft or Apple certificate, so the first start 
 
 `SHA256SUMS` in the release lists every file's checksum. In the dashboard, pick simulators (or a bundle) and turn them on.
 
-**The gateway and the broker** run in Docker (Docker Desktop on Windows and macOS, Docker Engine or Docker Desktop on
+The Fuuz gateway and the MQTT broker run in Docker (Docker Desktop on Windows and macOS, Docker Engine or Docker Desktop on
 Linux; OrbStack, Colima and Rancher Desktop work too). Each is one compose file in the suite's release:
-[gateway.compose.yml](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/gateway.compose.yml)
-and [broker.compose.yml](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/broker.compose.yml).
+[gateway.compose.yml](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/gateway.compose.yml)
+and [broker.compose.yml](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/broker.compose.yml).
 With both files in one folder:
 
 ```
@@ -79,7 +87,26 @@ The broker is needed only for the simulators that publish MQTT. Both listen only
 | Gateway console (WAN cut and restore, store and forward, proxy settings) | http://localhost:4860/ui |
 | MQTT broker | mqtt://localhost:1883, websockets on 9001 |
 
-Then:
+### Everything in Docker
+
+Download [kojo.compose.yml](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/latest/download/kojo.compose.yml) and, in its folder:
+
+```
+docker compose -f kojo.compose.yml up -d
+```
+
+It starts Fuuz Kōjō (http://localhost:4880), the gateway (http://localhost:5990) and the broker, and creates its own
+networks. Do not run it next to the app or the two files above: they use the same ports. `down` keeps the simulators and the
+pairing, `down -v` deletes them. After a restart, turn the simulators on again in Kōjō.
+
+To update: `docker compose -f kojo.compose.yml down`, download the new file over the old one, then
+`docker compose -f kojo.compose.yml pull` and `docker compose -f kojo.compose.yml up -d`.
+
+If Docker says a port is already in use, delete that port's line under `kojo:` in the file: the gateway still reaches the
+simulator. For the gateway, its console and the broker, choose other ports instead: set `GATEWAY_PORT`, `CONSOLE_PORT`,
+`MQTT_BROKER_PORT` or `MQTT_BROKER_WS_PORT` before `up -d`, or put them in a `.env` file next to the compose file.
+
+### Connect to Fuuz
 
 1. Open the gateway at http://localhost:5990 and sign in with your Fuuz email, password and domain. On the next screen
    pick your tenant, keep the suggested gateway user email and click **Create/Log in user**. It pairs as **`sims-gateway`**
@@ -87,8 +114,8 @@ Then:
 2. Open a simulator's page from the fuuz-sim dashboard. Its **Connect to Fuuz** steps link to its Fuuz package, the
    role to give yourself and its dashboard.
 
-To update the gateway: `docker compose -p fuuz-sims-gateway -f gateway.compose.yml pull gateway && docker compose -p fuuz-sims-gateway -f gateway.compose.yml up -d`.
-The pairing lives in the gateway's data volume: `down` keeps it, `down -v` forgets it.
+To update the gateway next to the app: `docker compose -p fuuz-sims-gateway -f gateway.compose.yml pull gateway && docker compose -p fuuz-sims-gateway -f gateway.compose.yml up -d`.
+The pairing lives in the gateway's data volume: `down` keeps it. Kōjō's Help › Connecting a gateway has the command that forgets it.
 
 ### The gateway on each computer
 
@@ -100,7 +127,8 @@ The pairing lives in the gateway's data volume: `down` keeps it, `down -v` forge
 | Reaching the simulators on the host | the compose file maps `host.docker.internal` to this computer. With Docker Engine inside WSL instead of Docker Desktop, that name is the WSL VM, not Windows: run fuuz-sim inside WSL there | the compose file maps `host.docker.internal` to this computer | the compose file maps `host.docker.internal` to this computer (`host-gateway`) |
 
 On a Linux machine without a desktop (a server you reach over SSH) no browser opens: forward the ports and open them
-on your own computer, e.g. `ssh -L 5990:localhost:5990 -L 4860:localhost:4860 <server>`.
+on your own computer, e.g. `ssh -L 4880:localhost:4880 -L 5990:localhost:5990 -L 4860:localhost:4860 <server>`. Add one `-L` for each simulator
+page you want to open; its port is on the simulator's page in Kōjō.
 
 ## Bundles
 
