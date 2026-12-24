@@ -97,7 +97,8 @@ docker compose -f kojo.compose.yml up -d
 
 It starts Fuuz Kōjō (http://localhost:4880), the gateway (http://localhost:5990) and the broker, and creates its own
 networks. Do not run it next to the app or the two files above: they use the same ports. `down` keeps the simulators and the
-pairing, `down -v` deletes them. After a restart, turn the simulators on again in Kōjō.
+pairing, `down -v` deletes them. After a restart or an update, the simulators
+that were on start again by themselves.
 
 To update: `docker compose -f kojo.compose.yml down`, download the new file over the old one, then
 `docker compose -f kojo.compose.yml pull` and `docker compose -f kojo.compose.yml up -d`.
@@ -124,7 +125,7 @@ The pairing lives in the gateway's data volume: `down` keeps it. Kōjō's Help �
 | Docker's license | Docker Desktop: free under 250 employees and USD 10 million revenue, a paid subscription above that | same as Windows | Docker Engine is free and open source |
 | After the computer restarts | start Docker Desktop, or turn on its *Start Docker Desktop when you sign in* | same as Windows | Docker Engine starts by itself (`sudo systemctl enable --now docker` if it does not) |
 | The Fuuz gateway image | runs natively on Intel/AMD | runs emulated on Apple silicon (keep Docker Desktop's *Use Rosetta for x86_64/amd64 emulation* on) | on ARM (a Raspberry Pi, an ARM server) install the emulator once first: `docker run --privileged --rm tonistiigi/binfmt --install amd64` |
-| Reaching the simulators on the host | the compose file maps `host.docker.internal` to this computer. With Docker Engine inside WSL instead of Docker Desktop, that name is the WSL VM, not Windows: run fuuz-sim inside WSL there | the compose file maps `host.docker.internal` to this computer | the compose file maps `host.docker.internal` to this computer (`host-gateway`) |
+| Reaching the simulators on the host | the compose file maps `host.docker.internal` to this computer. Use Docker Desktop, not a Docker Engine inside WSL: Windows Firewall blocks a gateway in WSL from reaching the app. If you have only Docker in WSL, use *Everything in Docker* above | the compose file maps `host.docker.internal` to this computer | the compose file maps `host.docker.internal` to this computer (`host-gateway`) |
 
 On a Linux machine without a desktop (a server you reach over SSH) no browser opens: forward the ports and open them
 on your own computer, e.g. `ssh -L 4880:localhost:4880 -L 5990:localhost:5990 -L 4860:localhost:4860 <server>`. Add one `-L` for each simulator
