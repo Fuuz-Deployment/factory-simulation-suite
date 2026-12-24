@@ -40,12 +40,24 @@ This is the suite's one Fuuz Marketplace listing. Everything comes with it:
 
 ## Install
 
-> **Fuuz Kōjō is in pre-release until 1.0.0.** Get it from [v1.0.0-rc.4](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/tag/v1.0.0-rc.4): the release GitHub marks "Latest" (v0.3.16) is
-> the previous, Docker-based version, which these steps do not describe.
+Download Fuuz Kōjō for your computer and open it. Its dashboard is http://localhost:4880. This is
+[v1.0.0-rc.4](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/tag/v1.0.0-rc.4), a pre-release of 1.0.0.
 
-**The simulators:** the fuuz-sim app (Fuuz Kōjō) for Windows, macOS and Linux, `fuuz-sim-<os>-<arch>` in
-[v1.0.0-rc.4](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/tag/v1.0.0-rc.4), installs and runs them: pick the simulators (or a bundle) in its dashboard and turn them on. Each simulator
-is `sim-<id>-<version>.tar.gz` in the same release, listed in `sims.json`.
+| Computer | Download |
+|---|---|
+| Windows 10 / 11 | [fuuz-sim-win-x64.exe](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/fuuz-sim-win-x64.exe) |
+| Mac, Apple silicon | [fuuz-sim-darwin-arm64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/fuuz-sim-darwin-arm64) |
+| Mac, Intel | [fuuz-sim-darwin-x64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/fuuz-sim-darwin-x64) |
+| Linux, Intel / AMD | [fuuz-sim-linux-x64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/fuuz-sim-linux-x64) |
+| Linux, ARM | [fuuz-sim-linux-arm64](https://github.com/Fuuz-Deployment/factory-simulation-suite/releases/download/v1.0.0-rc.4/fuuz-sim-linux-arm64) |
+
+The app is not signed with a Microsoft or Apple certificate, so the first start asks you to confirm:
+
+- **Windows**: if SmartScreen shows "Windows protected your PC", click **More info**, then **Run anyway**.
+- **macOS**: in Terminal, in the download folder, for example `chmod +x fuuz-sim-darwin-arm64 && xattr -c fuuz-sim-darwin-arm64 && ./fuuz-sim-darwin-arm64`.
+- **Linux**: `chmod +x fuuz-sim-linux-x64 && ./fuuz-sim-linux-x64`.
+
+`SHA256SUMS` in the release lists every file's checksum. In the dashboard, pick simulators (or a bundle) and turn them on.
 
 **The gateway and the broker** run in Docker (Docker Desktop on Windows and macOS, Docker Engine or Docker Desktop on
 Linux; OrbStack, Colima and Rancher Desktop work too). Each is one compose file in the suite's release:
