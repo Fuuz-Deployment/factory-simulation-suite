@@ -12,7 +12,7 @@ This is the suite's one Fuuz Marketplace listing. Everything comes with it:
 
 | Part | What it is | Where it runs |
 |---|---|---|
-| **The fuuz-sim app**, Fuuz Kōjō | A dashboard to install simulators and turn each one on and off, a setup wizard, and an MCP server | your computer (Windows, macOS, Linux) |
+| **Fuuz Kōjō**, the app | A dashboard to install simulators and turn each one on and off, a setup wizard, and an MCP server | your computer (Windows, macOS, Linux) |
 | **The simulators** | One machine or business system each. The app installs them from this release (one archive each, listed in `sims.json`) | your computer, in the app |
 | **The Fuuz packages** | The devices, subscriptions, flows and live dashboard for a simulator, bound to `sims-gateway`. The app gives each package's install URL | your Fuuz tenant |
 | **The gateway and the broker**, optional | The Fuuz device gateway (`sims-gateway`), which sends the data to Fuuz, and an MQTT broker for the three MQTT simulators | your computer, in Docker |
@@ -165,7 +165,7 @@ on Windows Git Bash). It should say `Signature Verified Successfully`, then `OK`
 
 ```bash
 # is the list from Fuuz? then, are the files the ones in it?
-echo 'MCowBQYDK2VwAyEAUhMmifUyvfBVGG3Ef5/hZ4ZlMQbNnRd3edqbJzTkm1c=' | openssl base64 -d -A -out fuuz.key
+echo 'MCowBQYDK2VwAyEAgJVlqwSWNBfEGKn3vnH/+2lWOb1rTq7uv5WMikT5YZI=' | openssl base64 -d -A -out fuuz.key
 head -n 1 SHA256SUMS.sig | openssl base64 -d -A -out fuuz.sig
 openssl pkeyutl -verify -pubin -keyform DER -inkey fuuz.key -rawin -in SHA256SUMS -sigfile fuuz.sig
 shasum -a 256 --ignore-missing -c SHA256SUMS
@@ -180,7 +180,7 @@ With the [Fuuz gateway](#optional-the-fuuz-gateway) running:
 1. Open the gateway at http://localhost:5990 and sign in with your Fuuz email, password and domain. On the next screen
    pick your tenant, keep the suggested gateway user email and click **Create/Log in user**. It pairs as **`sims-gateway`**
    (only once, one tenant per gateway).
-2. Open a simulator's page from the fuuz-sim dashboard. Its **Connect to Fuuz** steps link to its Fuuz package, the
+2. Open a simulator's page from the Kōjō dashboard. Its **Connect to Fuuz** steps link to its Fuuz package, the
    role to give yourself and its dashboard.
 
 To update the gateway next to the app: `docker compose -p fuuz-sims-gateway -f gateway.compose.yml pull gateway && docker compose -p fuuz-sims-gateway -f gateway.compose.yml up -d`.
@@ -195,11 +195,29 @@ If you use it, what to know about Docker:
 | Docker's license | Docker Desktop: free under 250 employees and USD 10 million revenue, a paid subscription above that | same as Windows | Docker Engine is free and open source |
 | After the computer restarts | start Docker Desktop, or turn on its *Start Docker Desktop when you sign in* | same as Windows | Docker Engine starts by itself (`sudo systemctl enable --now docker` if it does not) |
 | The Fuuz gateway image | runs natively on Intel/AMD | runs emulated on Apple silicon (keep Docker Desktop's *Use Rosetta for x86_64/amd64 emulation* on) | on ARM (a Raspberry Pi, an ARM server) install the emulator once first: `docker run --privileged --rm tonistiigi/binfmt --install amd64` |
-| Reaching the simulators on the host | the compose file maps `host.docker.internal` to this computer. Use Docker Desktop, not a Docker Engine inside WSL: Windows Firewall blocks a gateway in WSL from reaching the app. If you have only Docker in WSL, use *Optional: everything in Docker* above | the compose file maps `host.docker.internal` to this computer | the compose file maps `host.docker.internal` to this computer (`host-gateway`) |
+| Reaching the simulators on the host | the compose file maps `host.docker.internal` to this computer. With a Docker Engine inside WSL instead of Docker Desktop, see [below](#the-gateway-on-another-computer-or-in-wsl) | the compose file maps `host.docker.internal` to this computer | the compose file maps `host.docker.internal` to this computer (`host-gateway`) |
 
 On a Linux machine without a desktop (a server you reach over SSH) no browser opens: forward the ports and open them
 on your own computer, e.g. `ssh -L 4880:localhost:4880 -L 5990:localhost:5990 -L 4860:localhost:4860 <server>`. Add one `-L` for each simulator
 page you want to open; its port is on the simulator's page in Kōjō.
+
+### The gateway on another computer, or in WSL
+
+The gateway can run on another computer than the simulators. A Docker Engine inside WSL counts as one: it is not on Windows
+itself.
+
+1. Before `up -d`, set `SIMS_HOST` to the IP address of the computer with the simulators, or put it in a `.env` file next to
+   the gateway's compose file. In WSL it is the address `ip route show default` prints; it can change when Windows restarts.
+2. On the computer with the simulators, let the firewall accept connections to Fuuz Kōjō. On Windows that is the question the
+   first start asks; for WSL and networks Windows calls public, allow public networks too.
+3. The MQTT simulators need the broker next to the gateway. On another computer, start it there with `SIMS_BIND=0.0.0.0` and
+   put `mqtt://<that computer>:1883` in the simulators' settings (**Broker URL**).
+4. The ControlLogix and cheese plant simulators need nothing more, and their devices in Fuuz stay as they are. Their addresses,
+   198.18.0.x, exist only on the computer they run on, so the gateway's console sends what goes there to `SIMS_HOST`, on TCP
+   ports 44831, 44832 and 44892. Both the gateway's files and these two simulators must be of a version that has those ports
+   (a simulator lists its ports on its page in Kōjō). A Fuuz gateway installed without Docker, on another computer, cannot read these two.
+
+A simulator's **Clients** page shows the gateway's heartbeat. From another computer it is listed by that computer's address.
 
 ## Bundles
 
@@ -234,7 +252,7 @@ A bundle is a set of simulators that go together. Install and turn on the ones i
 | `bms-building` | A two-floor office and light-assembly building: air handlers, zones, plant, lighting, meters (Modbus TCP + OPC UA) | Building and facilities data next to production | [Plant Sim Building Management](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/bms-building) |
 | `ai-datacenter` | An AI pod: 4 liquid-cooled NVIDIA GB200 NVL72 racks, CDUs, CRAHs, UPS and PUE | Data center power and cooling, where one failure shows everywhere | [Plant Sim AI Data Center](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/ai-datacenter) |
 | `mqtt-factory` | A factory of 10 devices publishing Sparkplug B, UNS JSON and VDA 5050 | MQTT, Sparkplug B and a Unified Namespace. Bootcamp course 6 | [Plant Sim MQTT Factory](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/mqtt-factory) |
-| `mqtt-auto-plant` | A vehicle assembly plant feeding a UNS and Sparkplug B from its own broker | An OEM-style Unified Namespace with andon, line states and VINs | [Plant Sim Auto Assembly Plant](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/mqtt-auto-plant) |
+| `mqtt-auto-plant` | A vehicle assembly plant publishing a UNS and Sparkplug B | An OEM-style Unified Namespace with andon, line states and VINs | [Plant Sim Auto Assembly Plant](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/mqtt-auto-plant) |
 | `mqtt-amr-fleet` | Ten autonomous mobile robots (VDA 5050 over MQTT) and their fleet manager's REST API | Intralogistics: robot state, missions and fleet KPIs | [Plant Sim AMR Fleet](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/mqtt-amr-fleet) |
 | `mtconnect-cnc` | CNC machines served as MTConnect agents | Machine monitoring on MTConnect, which Fuuz reads with flows | [Plant Sim MTConnect CNCs](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/mtconnect-cnc) |
 | `openprotocol-torque` | A wheel-hub fastening station: a nutrunner on an Open Protocol torque controller | Bolt-by-bolt torque traceability tied to the VIN | [Plant Sim Torque Station (Open Protocol)](https://github.com/Fuuz-Deployment/fuuz-plant-sim/tree/main/sims/apps/openprotocol-torque) |
@@ -247,7 +265,7 @@ A bundle is a set of simulators that go together. Install and turn on the ones i
 | `sap-odata-mock` | An ECC with SAP Gateway serving production orders over OData V2 | The SAP OData path in Fuuz without an SAP system | none (use your own flows) |
 
 Each simulator's page (its Connect to Fuuz steps, tags, alarms and scenarios) opens at `http://localhost:<port>`
-while it runs; the fuuz-sim dashboard links each one.
+while it runs; the Kōjō dashboard links each one.
 
 ## Support
 
